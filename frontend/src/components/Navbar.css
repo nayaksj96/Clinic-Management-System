@@ -1,0 +1,156 @@
+/* frontend/src/components/Navbar.css */
+
+/* Base Styles (Mobile-First) */
+.navbar-container {
+  background-color: #293241; /* Darker header from home-navbar */
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Stronger shadow from home-navbar */
+  font-family: 'Inter', sans-serif;
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  font-size: 1.8rem; /* Bigger title from home-navbar */
+  font-weight: 700; /* Bolder from home-navbar */
+  text-decoration: none;
+  color: white;
+  margin-right: auto;
+}
+
+/* Hamburger Menu Icon */
+.hamburger-menu {
+  display: block;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+}
+
+/* Navigation Links Container (Mobile View - hidden by default) */
+.navbar-links {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #293241; /* Match main navbar background */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 10px 0;
+  z-index: 998;
+}
+
+/* When mobile menu is open */
+.navbar-links.open {
+  display: flex;
+}
+
+/* Navbar Links and Logout Button (统一 button-like appearance) */
+.navbar-link,
+.navbar-logout-btn {
+  background-color: #98C1D9; /* Light blue button from home-navbar */
+  color: #293241; /* Dark text from home-navbar */
+  text-decoration: none;
+  padding: 10px 18px; /* Padding from home-navbar */
+  border-radius: 8px; /* Rounded corners from home-navbar */
+  font-size: 0.95rem; /* Font size from home-navbar */
+  font-weight: 600; /* Font weight from home-navbar */
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  white-space: nowrap; /* Prevent text wrapping */
+  border: none; /* Ensure no default button border */
+  cursor: pointer; /* Ensure pointer cursor for buttons */
+  margin: 8px 20px; /* Spacing for mobile stacked links */
+  text-align: center;
+  display: block; /* Make them block on mobile for full width click */
+}
+
+.navbar-link:hover,
+.navbar-logout-btn:hover {
+  background-color: #4071cc; /* Orange on hover from home-navbar */
+  transform: translateY(-2px); /* Lift effect from home-navbar */
+  color: white; /* White text on orange hover */
+}
+
+
+/* User Info and Logout Button (Mobile View) */
+.navbar-user-info-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Lighter separator */
+}
+
+.navbar-username-text {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+
+/* Desktop Styles (Media Query) */
+@media (min-width: 768px) {
+  .navbar-container {
+    padding: 20px 30px;
+    gap: 20px; /* General gap for items in container */
+  }
+
+  .navbar-brand {
+    font-size: 2rem; /* Slightly larger for desktop */
+  }
+
+  .hamburger-menu {
+    display: none;
+  }
+
+  .navbar-links {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin-left: auto; /* Pushes these links to the right */
+    align-items: center;
+    gap: 15px; /* Space between desktop links/buttons from home-navbar */
+  }
+
+  /* Desktop specific link/button overrides */
+  .navbar-link,
+  .navbar-logout-btn {
+    margin: 0; /* Remove mobile margins */
+    display: inline-block; /* Display inline for horizontal layout */
+  }
+
+
+  .navbar-user-info-mobile {
+      display: none; /* Hide mobile specific user info */
+  }
+
+  /* Desktop specific user info/logout setup */
+  .navbar-username-text-desktop {
+    color: #ccc;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    margin-right: 15px; /* Space before logout button */
+  }
+
+}
+
+/* Optional: Even larger screens */
+@media (min-width: 1024px) {
+  .navbar-brand {
+    font-size: 2.2rem;
+  }
+}

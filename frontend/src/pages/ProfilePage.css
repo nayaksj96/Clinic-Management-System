@@ -1,0 +1,129 @@
+/* frontend/src/pages/ProfilePage.css */
+
+.profile-page-container {
+  padding: 20px;
+  max-width: 100vw;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.profile-heading {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.profile-details-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-bottom: 30px;
+  display: grid;
+  grid-template-columns: 1fr; /* Default to single column */
+  gap: 20px;
+}
+
+.profile-detail-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-detail-group strong {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.profile-detail-group span,
+.profile-detail-group ul {
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0; /* For lists */
+  list-style: none; /* For lists */
+}
+
+.profile-detail-group ul li {
+    margin-bottom: 5px;
+}
+
+.profile-detail-group.full-width {
+    grid-column: 1 / -1; /* Spans full width on grid */
+}
+
+.profile-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.edit-profile-button,
+.create-profile-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.edit-profile-button:hover,
+.create-profile-button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.no-profile-message,
+.error-message {
+  text-align: center;
+  color: #dc3545;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .profile-page-container {
+    padding: 30px;
+  }
+  .profile-heading {
+    font-size: 3rem;
+  }
+  .profile-details-card {
+    grid-template-columns: 1fr 1fr; /* Two columns on larger screens */
+    padding: 40px;
+  }
+  .profile-detail-group {
+    flex-direction: row; /* Align label and span on same line */
+    align-items: baseline;
+  }
+  .profile-detail-group strong {
+    margin-right: 10px;
+    white-space: nowrap; /* Prevent strong tag from wrapping */
+  }
+  .profile-detail-group.full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .profile-page-container {
+    padding: 40px;
+    max-width: 900px; /* Constrain max width for content readability */
+  }
+  .profile-heading {
+    font-size: 3.5rem;
+  }
+}

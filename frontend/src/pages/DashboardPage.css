@@ -1,0 +1,247 @@
+/* frontend/src/pages/DashboardPage.css */
+
+/* General Page Layout */
+.dashboard-page-container {
+  padding: 20px;
+  max-width: 100vw;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.dashboard-heading {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Card Container (Admin view) */
+.dashboard-card-container {
+  display: grid;
+  grid-template-columns: 1fr; /* One column on mobile */
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.dashboard-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.dashboard-card-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #007bff;
+  margin-top: 5px;
+  margin-bottom: 20px; /* Space before buttons */
+}
+
+/* New: Card Action Buttons */
+.card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap; /* Allow buttons to wrap */
+}
+
+.card-add-btn,
+.card-show-btn,
+.card-edit-profile-btn { /* For edit profile button */
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  flex: 1 1 auto; /* Allow buttons to grow/shrink but not break row */
+  min-width: 120px; /* Minimum width for buttons */
+}
+
+.card-add-btn:hover,
+.card-show-btn:hover,
+.card-edit-profile-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Profile summary section (reused for doctor/patient) */
+.dashboard-profile-summary {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+.dashboard-profile-summary p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #444;
+}
+.dashboard-profile-summary strong {
+    color: #333;
+}
+
+
+/* Section Styles (for lists like appointments, medical records) */
+.dashboard-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.dashboard-section-title {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+/* New: Section action buttons (for Add/Show within sections) */
+.dashboard-section-actions {
+    display: flex;
+    justify-content: flex-end; /* Align to right */
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.add-item-btn, .show-all-btn {
+    background-color: #28a745; /* Green for add */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 120px;
+}
+
+.add-item-btn:hover, .show-all-btn:hover {
+    background-color: #218838;
+}
+
+.show-all-btn {
+    background-color: #6c757d; /* Grey for show all */
+}
+.show-all-btn:hover {
+    background-color: #5a6268;
+}
+
+
+.dashboard-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dashboard-list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.dashboard-list-item:last-child {
+  border-bottom: none;
+}
+
+.dashboard-list-item strong {
+  color: #333;
+}
+
+/* No data message - global style from index.css or here */
+/* .no-data-message { ... } */
+
+
+/* Media Queries */
+@media (min-width: 768px) {
+  .dashboard-page-container {
+    padding: 30px;
+  }
+  .dashboard-heading {
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+  }
+
+  .dashboard-card-container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Two to four columns */
+    gap: 20px;
+  }
+
+  .dashboard-card {
+    padding: 25px;
+  }
+  .dashboard-card h3 {
+    font-size: 1.2rem;
+  }
+  .dashboard-card-value {
+    font-size: 2.5rem;
+  }
+
+  .card-add-btn,
+  .card-show-btn,
+  .card-edit-profile-btn {
+      padding: 10px 18px;
+      font-size: 1rem;
+      min-width: unset; /* Remove min-width to let flex control */
+      flex: 1; /* Make them grow equally */
+  }
+
+  .dashboard-section {
+    padding: 25px;
+    margin-bottom: 30px;
+  }
+
+  .dashboard-section-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+  }
+
+  .dashboard-section-actions {
+      justify-content: flex-end;
+  }
+
+  .add-item-btn, .show-all-btn {
+      padding: 10px 18px;
+      font-size: 1rem;
+  }
+
+  .dashboard-list-item {
+    padding: 12px 0;
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-page-container {
+    padding: 40px;
+    max-width: 1200px;
+  }
+
+  .dashboard-heading {
+    font-size: 3.2rem;
+  }
+}

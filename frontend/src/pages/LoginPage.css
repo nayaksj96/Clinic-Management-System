@@ -1,0 +1,111 @@
+/* frontend/src/pages/LoginPage.css */
+
+/* Base Styles (Mobile-First: Default styles for smaller screens) */
+.login-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5; /* Light background for the whole page */
+  font-family: 'Inter', sans-serif;
+  padding: 20px; /* Add some padding for small screens */
+  box-sizing: border-box; /* Include padding in element's total width/height */
+}
+
+.login-form-box {
+  background-color: #fff;
+  padding: 30px; /* Adjusted padding for mobile */
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%; /* Take full width on small screens */
+  max-width: 400px; /* Limit max width for readability */
+  box-sizing: border-box;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 2rem; /* Adjusted for mobile */
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  box-sizing: border-box; /* Crucial for input width */
+}
+
+.login-button {
+  width: 100%;
+  padding: 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.login-button:disabled {
+  background-color: #a8d1ff;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.login-button:hover:not(:disabled) {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.login-error {
+  color: #dc3545;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+/* Media Queries for Larger Screens (Tablets and Desktops) */
+@media (min-width: 768px) {
+  .login-form-box {
+    padding: 40px; /* More padding for larger screens */
+  }
+
+  .login-heading {
+    font-size: 2.5rem; /* Larger heading for larger screens */
+  }
+
+  .form-group input {
+    padding: 14px; /* Slightly more padding for input fields */
+  }
+
+  .login-button {
+    padding: 16px; /* Larger button padding */
+    font-size: 1.2rem;
+  }
+}
+
+/* You might want a background image here too, similar to HomePage */
+/* .login-page-container {
+    background-image: url('/path/to/your/login-bg.jpg');
+    background-size: cover;
+    background-position: center;
+} */
